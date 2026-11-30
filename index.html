@@ -45,6 +45,80 @@
 #lesson-1>h4{margin:5px 0}
 @media(max-width:650px){.customer-card ol{grid-template-columns:repeat(2,minmax(0,1fr))}.customer-tab{padding:8px 10px}}
 @media(min-width:900px){.customer-card{font-size:1rem}.customer-tab{font-size:.95rem;padding:9px 14px}.customer-card h4{font-size:1.05rem}}
+/* Side-by-side landscape view for Main Challenge in Lesson 1 */
+@media (min-width: 900px) and (orientation: landscape) {
+  /* Widen the main container slightly so both panels breathe */
+  main.wrap {
+    max-width: 1380px;
+  }
+
+  /* Turn the Main Challenge activity panel into a 2-column grid */
+  #lesson-1 .activity-panel.active:has(.customer-tabs) {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    grid-template-areas:
+      "title title"
+      "board tabs"
+      "board card";
+    grid-template-rows: auto auto 1fr;
+    column-gap: 18px;
+    align-items: start;
+  }
+
+  /* Hide the redundant "Flight information board" subheading to save vertical room */
+  #lesson-1 .activity-panel.active:has(.customer-tabs) > h4:last-of-type {
+    display: none;
+  }
+
+  /* Top heading spans across both columns */
+  #lesson-1 .activity-panel.active:has(.customer-tabs) > h3 {
+    grid-area: title;
+    margin: 0 0 8px 0;
+  }
+
+  /* Left Column: Full 15-row Flight Information Board */
+  #lesson-1 .activity-panel.active:has(.customer-tabs) > table {
+    grid-area: board;
+    margin: 0;
+    font-size: 0.86rem;
+  }
+
+  #lesson-1 .activity-panel.active:has(.customer-tabs) > table th,
+  #lesson-1 .activity-panel.active:has(.customer-tabs) > table td {
+    padding: 4px 8px;
+    line-height: 1.25;
+  }
+
+  /* Right Column Top: 5 Customer Tabs */
+  #lesson-1 .activity-panel.active:has(.customer-tabs) > .customer-tabs {
+    grid-area: tabs;
+    margin: 0 0 10px 0;
+  }
+
+  /* Right Column Bottom: Active Customer Card */
+  #lesson-1 .activity-panel.active:has(.customer-tabs) > .customer-card:not([hidden]) {
+    grid-area: card;
+    margin: 0;
+    padding: 14px;
+  }
+
+  /* Stack the 4 questions vertically inside the right column so they are easy to read */
+  #lesson-1 .customer-card ol {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  #lesson-1 .customer-card ol li {
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+
+  #lesson-1 .customer-card ul li {
+    font-size: 0.88rem;
+    padding: 4px 10px;
+  }
+}
 
 /* Topic 2 activity navigation */
 .activity-tabs{display:flex;gap:7px;overflow-x:auto;padding:8px 0 12px;margin:10px 0 14px;border-bottom:1px solid var(--line)}
