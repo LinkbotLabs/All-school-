@@ -10,20 +10,17 @@
   --navy:#132b3a;--navy2:#1e4050;--teal:#0d9488;--teal-lt:#e6f7f5;
   --coral:#e11d48;--coral-lt:#fff1f2;--indigo:#4338ca;--indigo-lt:#eef2ff;
   --amber:#d97706;--amber-lt:#fffbeb;--ok:#15803d;--ok-lt:#dcfce7;
-  --err:#be123c;--err-lt:#ffe4e6;--paper:#f4f7fb;--card:#ffffff;
+  --err:#be123c;--err-lt:#ffe4e6;--bg:#f4f7fb;--card:#ffffff;
   --ink:#102336;--muted:#52697d;--line:#dbe5ef;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Inter","Noto Sans Thai",system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter","Noto Sans Thai",system-ui,-apple-system,sans-serif}
 button,select,input,textarea{font:inherit}button{cursor:pointer;border:0}
 
-.top{position:sticky;top:0;z-index:30;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:17px}
-.logo{width:38px;height:38px;border-radius:12px;background:#facc15;color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:19px}
-.brand small{display:block;color:#b9ced3;font-size:11px;letter-spacing:.7px;text-transform:uppercase}
-.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-
-.pill{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:850;letter-spacing:.5px;text-transform:uppercase}
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-weight:850;font-size:17px;display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:#facc15;color:var(--navy);display:grid;place-items:center;font-weight:900}
+.pill{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;text-transform:uppercase}
 .m3{background:var(--teal-lt);color:#0f766e}.m4{background:var(--coral-lt);color:#be123c}.pop{background:var(--indigo-lt);color:var(--indigo)}.amb{background:var(--amber-lt);color:#92400e}
 
 .btn{padding:8px 13px;border-radius:10px;font-weight:750;font-size:13.5px;background:var(--teal);color:#fff;display:inline-flex;align-items:center;gap:6px}
@@ -31,13 +28,12 @@ button,select,input,textarea{font:inherit}button{cursor:pointer;border:0}
 .btn.light{background:#edf3f8;color:var(--ink);border:1px solid var(--line)}
 .btn.coral{background:var(--coral);color:#fff}.btn.indigo{background:var(--indigo);color:#fff}.btn.gold{background:#facc15;color:var(--navy)}
 
-.wrap{max-width:1200px;margin:0 auto;padding:20px 18px 64px}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 18px 64px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.field{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 13px;color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:15px}
+.field{border:1px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:15px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 10px 26px rgba(16,35,54,.06);display:flex;flex-direction:column;gap:8px}
-.card h3{margin:0;font-size:18px;color:var(--ink)}.card p{margin:0;font-size:13.5px;color:var(--muted)}
-.card .btn{margin-top:auto;justify-content:center;width:100%}
+.card h3{margin:0;font-size:18px;color:var(--ink)}.card p{margin:0;font-size:13.5px;color:var(--muted)}.card .btn{margin-top:auto;justify-content:center;width:100%}
 
 .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 12px 28px rgba(16,35,54,.07);margin-top:15px}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
@@ -67,6 +63,7 @@ button,select,input,textarea{font:inherit}button{cursor:pointer;border:0}
 .slot.ok{background:var(--ok-lt);color:var(--ok);border-color:var(--ok)}.slot.err{background:var(--err-lt);color:var(--err);border-color:var(--err)}
 .fb{font-size:13px;font-weight:750;margin-top:6px}
 .ta{width:100%;min-height:92px;border:1.5px solid #cbd5e1;border-radius:12px;padding:10px 12px;resize:vertical;margin-top:8px}
+.sum{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;font-size:14px}
 
 .backdrop{position:fixed;inset:0;background:rgba(16,35,54,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .backdrop.open{display:flex}
@@ -76,11 +73,8 @@ button,select,input,textarea{font:inherit}button{cursor:pointer;border:0}
 </head>
 <body>
 <header class="top">
-  <div class="brand">
-    <div class="logo">B</div>
-    <div>BrightPath English<small>M3 &amp; M4 Classroom</small></div>
-  </div>
-  <div class="top-actions">
+  <div class="brand"><div class="logo">B</div><span>BrightPath English</span><span class="pill m3">M3</span><span class="pill m4">M4</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
     <button type="button" class="btn ghost" onclick="toggleThai()">Thai Hints: ON/OFF</button>
     <button type="button" class="btn gold" onclick="go('home')">All 30 Topics</button>
   </div>
@@ -89,14 +83,17 @@ button,select,input,textarea{font:inherit}button{cursor:pointer;border:0}
 <div class="wrap" id="root">
   <section id="sec-home">
     <div class="bar">
-      <select id="f-lvl" class="field" onchange="renderGrid()"><option value="ALL">All Levels (M3 &amp; M4)</option><option>M3</option><option>M4</option></select>
+      <select id="f-lvl" class="field" onchange="renderGrid()"><option value="ALL">All Levels (30 Topics)</option><option>M3</option><option>M4</option></select>
       <input id="f-q" class="field" style="flex:1;min-width:210px" placeholder="Search M3 or M4 topics…" oninput="renderGrid()">
     </div>
     <div id="grid" class="grid"></div>
   </section>
 
   <section id="sec-lesson" class="hidden">
-    <button type="button" class="btn light" onclick="go('home')">← Back to All 30 Topics</button>
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn light" onclick="go('home')">← Back to All 30 Topics</button>
+      <button type="button" class="btn light" onclick="toggleSum()">📄 Summary</button>
+    </div>
     <div id="stage"></div>
   </section>
 </div>
@@ -108,7 +105,7 @@ button,select,input,textarea{font:inherit}button{cursor:pointer;border:0}
     <div id="m-th" style="background:var(--teal-lt);color:#0f766e;font-weight:750;padding:7px 11px;border-radius:10px;margin:8px 0"></div>
     <p id="m-en" style="margin:0 0 10px;color:#334155"></p>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button type="button" class="btn" id="m-speak">Speak Word</button>
+      <button type="button" class="btn" id="m-speak">🔊 Speak Word</button>
       <button type="button" class="btn light" id="m-add">+ Insert into Notes</button>
     </div>
     <div id="m-quiz" style="background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px"></div>
@@ -167,7 +164,7 @@ function openVocab(w){
   const th=TH[w.toLowerCase()]||"คำศัพท์";
   $("m-word").textContent=w;
   $("m-th").textContent="🇹🇭 "+th;
-  $("m-en").textContent=`Target word in "${active[1]}" (${active[0]}).`;
+  $("m-en").textContent=`Target vocabulary for "${active[1]}" (${active[0]}).`;
   $("m-speak").onclick=()=>speak(w);
   $("m-add").onclick=()=>{const ta=$("notes");if(ta){ta.value=ta.value?ta.value+" "+w:w;ta.focus()}closeModal()};
   const choices=[th,"คำศัพท์ทั่วไป","ความหมายอื่น"].sort(()=>Math.random()-.5);
@@ -184,68 +181,75 @@ function checkQuiz(btn,chosen,right){
 function renderGrid(){
   const lvl=$("f-lvl").value,q=$("f-q").value.trim().toLowerCase();
   const list=TOPICS.filter(t=>(lvl==="ALL"||t[0]===lvl)&&(!q||t.flat().join(" ").toLowerCase().includes(q)));
-  $("grid").innerHTML=list.map(t=>`<article class="card"><div style="display:flex;justify-content:space-between"><span class="pill ${t[0]==="M4"?"m4":"m3"}">${t[0]}</span><span style="font-size:12px;color:var(--muted)">${esc(t[2].join(" • "))}</span></div><h3>${esc(t[1])}</h3><p>${esc(t[3])}</p><button type="button" class="btn" onclick="openTopic(${TOPICS.indexOf(t)})">Open Lesson →</button></article>`).join("");
+  $("grid").innerHTML=list.map(t=>`<article class="card"><div style="display:flex;justify-content:space-between"><span class="pill ${t[0]==="M4"?"m4":"m3"}">${t[0]}</span><span style="font-size:12px;color:var(--muted)">${esc((t[2]||[]).join(" • "))}</span></div><h3>${esc(t[1])}</h3><p>${esc(t[3])}</p><button type="button" class="btn" onclick="openTopic(${TOPICS.indexOf(t)})">Open Lesson →</button></article>`).join("");
 }
 
 function openTopic(idx){active=TOPICS[idx]||TOPICS[0];evText="";lineA="";lineB="";tokens=[];go("lesson")}
 
 function paintStory(){
-  let html=esc(active[4]);
+  let html=esc(active[4]||"");
   if(evText){const s=esc(evText).trim();html=html.replace(s,`<mark class="ev">${s}</mark>`)}
   const el=$("story-box");if(el)el.innerHTML=html;
 }
 
 function renderLesson(){
-  const [lvl,title,words,reading,story,qs,wsSent]=active;
-  const [w0,w1,w2]=words;
-  const optsA=[`How do you use "${w0}" in ${title.toLowerCase()}?`,`Can we talk about ${w0} and ${w1||w0}?`,`What is your tip for ${title.toLowerCase()}?`];
-  const optsB=[`Using ${w0} helps because ${w1||w0} makes it clear.`,`I keep ${w1||w0} in mind so it stays ${w2||w0}.`,`Let's check ${w0} first and then plan.`];
-  if(!optsA.includes(lineA))lineA=optsA[0];
-  if(!optsB.includes(lineB))lineB=optsB[0];
-  const hlRead=esc(reading).replace(new RegExp(`\\b(${words.join("|")})\\b`,"gi"),m=>`<span class="vhit" onclick="openVocab('${esc(w0)}')">${m}</span>`);
-  const scr=w=>w.length>2?w[0]+" • "+w.slice(1).split("").reverse().join(" • "):w;
-  const tiles=[...wsSent.replace(/[.!?]+$/,"").split(/\s+/)].reverse();
+  try{
+    const [lvl,title,words=[],reading="",story="",qs=[],wsSent=""]=active||TOPICS[0];
+    const [w0="word",w1="word",w2="word"]=words;
+    const optsA=[`How do you use "${w0}" in ${title.toLowerCase()}?`,`Can we talk about ${w0} and ${w1}?`,`What is your tip for ${title.toLowerCase()}?`];
+    const optsB=[`Using ${w0} helps because ${w1} makes it clear.`,`I keep ${w1} in mind so it stays ${w2}.`,`Let's check ${w0} first and then plan.`];
+    if(!optsA.includes(lineA))lineA=optsA[0];
+    if(!optsB.includes(lineB))lineB=optsB[0];
+    const hlRead=esc(reading).replace(new RegExp(`\\b(${words.join("|")})\\b`,"gi"),m=>`<span class="vhit" onclick="openVocab('${esc(w0)}')">${m}</span>`);
+    const scr=w=>w.length>2?w[0]+" • "+w.slice(1).split("").reverse().join(" • "):w;
+    const tiles=[...wsSent.replace(/[.!?]+$/,"").split(/\s+/).filter(Boolean)].reverse();
 
-  $("stage").innerHTML=`
-    <section class="box">
-      <div class="hd"><div><span class="pill ${lvl==="M4"?"m4":"m3"}">${lvl}</span> <h2 style="display:inline;margin-left:6px">${esc(title)}</h2><span class="th">แตะคำสีเหลืองหรือปุ่มการ์ดคำศัพท์เพื่อดูความหมายและแบบทดสอบสั้น</span></div><button type="button" class="btn" onclick="speak(${JSON.stringify(reading)})">🔊 Read Passage</button></div>
-      <div class="read">${hlRead}</div>
-      <div class="vcards">${words.map(w=>`<div class="vcard"><div style="display:flex;justify-content:space-between;align-items:center"><strong>${esc(w)}</strong><button type="button" class="btn light" style="padding:4px 8px;font-size:12px" onclick="openVocab('${esc(w)}')">Card</button></div><div class="th">🇹🇭 ${esc(TH[w]||"คำศัพท์")}</div></div>`).join("")}</div>
-    </section>
+    $("stage").innerHTML=`
+      <section class="box">
+        <div class="hd"><div><span class="pill ${lvl==="M4"?"m4":"m3"}">${esc(lvl)}</span> <h2 style="display:inline;margin-left:6px">${esc(title)}</h2><span class="th">แตะคำสีเหลืองหรือปุ่มการ์ดคำศัพท์เพื่อดูความหมายและแบบทดสอบสั้น</span></div><button type="button" class="btn" onclick="speak(${JSON.stringify(reading)})">🔊 Read Passage</button></div>
+        <div class="read">${hlRead}</div>
+        <div class="vcards">${words.map(w=>`<div class="vcard"><div style="display:flex;justify-content:space-between;align-items:center"><strong>${esc(w)}</strong><button type="button" class="btn light" style="padding:4px 8px;font-size:12px" onclick="openVocab('${esc(w)}')">Card</button></div><div class="th">🇹🇭 ${esc(TH[w]||"คำศัพท์")}</div></div>`).join("")}</div>
+      </section>
 
-    <section class="box">
-      <div class="hd"><div><span class="pill pop">Conversation Builder</span> <h3 style="display:inline;margin-left:6px">Pair Dialogue</h3><span class="th">เลือกประโยคพูดโต้ตอบและฟังเสียง</span></div><button type="button" class="btn indigo" onclick="speak(${JSON.stringify(lineA+" "+lineB)})">🔊 Speak Dialogue</button></div>
-      <div class="conv">
-        <div class="turn a"><div style="font-size:12px;font-weight:800;color:var(--indigo)">SPEAKER A</div><div class="tline">${esc(lineA)}</div>${optsA.map(o=>`<button type="button" class="pick ${o===lineA?"on":""}" onclick="lineA=${JSON.stringify(o)};renderLesson()">${esc(o)}</button>`).join("")}</div>
-        <div class="turn b"><div style="font-size:12px;font-weight:800;color:var(--teal)">SPEAKER B</div><div class="tline">${esc(lineB)}</div>${optsB.map(o=>`<button type="button" class="pick ${o===lineB?"on":""}" onclick="lineB=${JSON.stringify(o)};renderLesson()">${esc(o)}</button>`).join("")}</div>
-      </div>
-    </section>
+      <section class="box">
+        <div class="hd"><div><span class="pill pop">Conversation Builder</span> <h3 style="display:inline;margin-left:6px">Pair Dialogue</h3><span class="th">เลือกประโยคพูดโต้ตอบและฟังเสียง</span></div><button type="button" class="btn indigo" onclick="speak(${JSON.stringify(lineA+" "+lineB)})">🔊 Speak Dialogue</button></div>
+        <div class="conv">
+          <div class="turn a"><div style="font-size:12px;font-weight:800;color:var(--indigo)">SPEAKER A</div><div class="tline">${esc(lineA)}</div>${optsA.map(o=>`<button type="button" class="pick ${o===lineA?"on":""}" onclick="lineA=${JSON.stringify(o)};renderLesson()">${esc(o)}</button>`).join("")}</div>
+          <div class="turn b"><div style="font-size:12px;font-weight:800;color:var(--teal)">SPEAKER B</div><div class="tline">${esc(lineB)}</div>${optsB.map(o=>`<button type="button" class="pick ${o===lineB?"on":""}" onclick="lineB=${JSON.stringify(o)};renderLesson()">${esc(o)}</button>`).join("")}</div>
+        </div>
+      </section>
 
-    <section class="box">
-      <div class="hd"><div><span class="pill m3">Listening Story</span> <h3 style="display:inline;margin-left:6px">Story &amp; Answer Highlight</h3><span class="th">ตอบคำถามเพื่อไฮไลต์ประโยคคำตอบในเรื่องสั้น</span></div><button type="button" class="btn coral" onclick="speak(${JSON.stringify(story)})">🔊 Play Story</button></div>
-      <div id="story-box" class="read"></div>
-      ${qs.map((q,qi)=>`<div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0"><div style="font-weight:750;margin-bottom:6px">${qi+1}. ${esc(q[0])}</div>${q[1].map((o,oi)=>`<button type="button" class="opt" onclick="ansStory(${qi},${oi})">${esc(o)}</button>`).join("")}<div class="fb" id="sfb-${qi}"></div></div>`).join("")}
-      <textarea id="notes" class="ta" placeholder="Write your sentences here…"></textarea>
-    </section>
+      <section class="box">
+        <div class="hd"><div><span class="pill m3">Listening Story</span> <h3 style="display:inline;margin-left:6px">Story &amp; Answer Highlight</h3><span class="th">ตอบคำถามเพื่อไฮไลต์ประโยคคำตอบในเรื่องสั้น</span></div><button type="button" class="btn coral" onclick="speak(${JSON.stringify(story)})">🔊 Play Story</button></div>
+        <div id="story-box" class="read"></div>
+        ${qs.map((q,qi)=>`<div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0"><div style="font-weight:750;margin-bottom:6px">${qi+1}. ${esc(q[0])}</div>${q[1].map((o,oi)=>`<button type="button" class="opt" onclick="ansStory(${qi},${oi})">${esc(o)}</button>`).join("")}<div class="fb" id="sfb-${qi}"></div></div>`).join("")}
+        <textarea id="notes" class="ta" placeholder="Write your sentences here…"></textarea>
+      </section>
 
-    <section class="box">
-      <span class="pill amb">Worksheet</span> <h3 style="display:inline;margin-left:6px">Missing Word, Scrambled Word &amp; Sentence Order</h3>
-      <span class="th">แบบฝึกหัดเติมคำ เรียงตัวอักษร และเรียงประโยค</span>
-      <div style="margin:10px 0"><strong>Missing Word:</strong> Today we practise <span class="slot" id="wslot">_____</span> in class.<div class="chips">${words.map(w=>`<button type="button" class="tile" onclick="chkSlot(${JSON.stringify(w)},${JSON.stringify(w0)})">${esc(w)}</button>`).join("")}</div><div class="fb" id="wslot-fb"></div></div>
-      <div style="margin:10px 0"><strong>Scrambled Word:</strong> <span style="color:var(--indigo);font-weight:750">${esc(scr(w0))}</span> <input id="sp-in" placeholder="Type word…" style="border:1px solid #cbd5e1;border-radius:8px;padding:5px 9px;width:145px"> <button type="button" class="btn light" style="padding:5px 10px;font-size:12.5px" onclick="chkSp(${JSON.stringify(w0)})">Check</button><div class="fb" id="sp-fb"></div></div>
-      <div style="margin:10px 0"><strong>Tap or Drag Tiles to Order Sentence:</strong><div class="chips">${tiles.map((t,ti)=>`<button type="button" class="tile" id="t-${ti}" draggable="true" ondragstart="event.dataTransfer.setData('text/plain',${JSON.stringify(t)})" onclick="addTok(${JSON.stringify(t)},${ti})">${esc(t)}</button>`).join("")}</div><div id="dz" class="dz" ondragover="event.preventDefault()" ondrop="dropTok(event)"></div><button type="button" class="btn" onclick="chkOrd(${JSON.stringify(wsSent)})">✓ Check Order</button> <button type="button" class="btn light" onclick="clrTok()">↺ Clear</button><div class="fb" id="ord-fb"></div></div>
-    </section>`;
-  paintStory();renderDZ();
+      <section class="box">
+        <span class="pill amb">Worksheet</span> <h3 style="display:inline;margin-left:6px">Missing Word, Scrambled Word, Sentence Order &amp; Study Check</h3>
+        <span class="th">แบบฝึกหัดเติมคำ เรียงตัวอักษร เรียงประโยค และตรวจสอบกลยุทธ์</span>
+        <div style="margin:10px 0"><strong>Missing Word:</strong> Today we practise <span class="slot" id="wslot">_____</span> in class.<div class="chips">${words.map(w=>`<button type="button" class="tile" onclick="chkSlot(${JSON.stringify(w)},${JSON.stringify(w0)})">${esc(w)}</button>`).join("")}</div><div class="fb" id="wslot-fb"></div></div>
+        <div style="margin:10px 0"><strong>Scrambled Word:</strong> <span style="color:var(--indigo);font-weight:750">${esc(scr(w0))}</span> <input id="sp-in" placeholder="Type word…" style="border:1px solid #cbd5e1;border-radius:8px;padding:5px 9px;width:145px"> <button type="button" class="btn light" style="padding:5px 10px;font-size:12.5px" onclick="chkSp(${JSON.stringify(w0)})">Check</button><div class="fb" id="sp-fb"></div></div>
+        <div style="margin:10px 0"><strong>Tap Tiles to Order Sentence:</strong><div class="chips">${tiles.map((t,ti)=>`<button type="button" class="tile" id="t-${ti}" onclick="addTok(${JSON.stringify(t)},${ti})">${esc(t)}</button>`).join("")}</div><div id="dz" class="dz"></div><button type="button" class="btn" onclick="chkOrd(${JSON.stringify(wsSent)})">✓ Check Order</button> <button type="button" class="btn light" onclick="clrTok()">↺ Clear</button><div class="fb" id="ord-fb"></div></div>
+        <div style="margin:10px 0"><strong>Study Check:</strong><div class="chips"><button type="button" class="tile" onclick="chkHab(true,this)">Use ${esc(w0)} &amp; ${esc(w1)} in a sentence</button><button type="button" class="tile" onclick="chkHab(false,this)">Guess without checking</button><button type="button" class="tile" onclick="chkHab(true,this)">Speak key words aloud</button></div><div class="fb" id="hab-fb"></div></div>
+        <div id="sum" class="sum" style="display:none"></div>
+      </section>`;
+    paintStory();renderDZ();
+  }catch(err){
+    $("stage").innerHTML=`<div class="box"><strong>Lesson render notice:</strong> ${esc(err.message)}</div>`;
+  }
 }
 
 function ansStory(qi,oi){const item=active[5][qi],fb=$("sfb-"+qi),ok=oi===item[2];if(ok){evText=item[3];paintStory()}fb.style.color=ok?"var(--ok)":"var(--err)";fb.textContent=ok?"✓ Correct! Answer sentence highlighted.":"Try another option."}
 function chkSlot(c,a){const s=$("wslot"),fb=$("wslot-fb"),ok=c===a;s.textContent=c;s.className="slot "+(ok?"ok":"err");fb.style.color=ok?"var(--ok)":"var(--err)";fb.textContent=ok?"✓ Correct!":"Try another word."}
 function chkSp(a){const v=($("sp-in")?.value||"").trim().toLowerCase(),fb=$("sp-fb"),ok=v===a.toLowerCase();fb.style.color=ok?"var(--ok)":"var(--err)";fb.textContent=ok?"✓ Spelled right!":"Check spelling and try again."}
 function addTok(t,ti){tokens.push(t);$("t-"+ti)?.classList.add("used");renderDZ()}
-function dropTok(ev){ev.preventDefault();const t=ev.dataTransfer.getData("text/plain");if(t){tokens.push(t);renderDZ()}}
-function renderDZ(){const dz=$("dz");if(!dz)return;dz.innerHTML=tokens.length?tokens.map((t,i)=>`<span class="chip" onclick="tokens.splice(${i},1);renderDZ()">${esc(t)} ✕</span>`).join(""):`<span style="color:var(--muted);font-size:13px">Drop or tap tiles here…</span>`}
+function renderDZ(){const dz=$("dz");if(!dz)return;dz.innerHTML=tokens.length?tokens.map((t,i)=>`<span class="chip" onclick="tokens.splice(${i},1);renderDZ()">${esc(t)} ✕</span>`).join(""):`<span style="color:var(--muted);font-size:13px">Tap tiles above to build the sentence…</span>`}
 function clrTok(){tokens=[];document.querySelectorAll("[id^='t-']").forEach(el=>el.classList.remove("used"));renderDZ();$("ord-fb").textContent=""}
-function chkOrd(goal){const fb=$("ord-fb");if(!tokens.length){fb.style.color="var(--err)";fb.textContent="Add tiles first.";return}const ok=tokens.join(" ").trim().toLowerCase()===goal.replace(/[.!?]+$/,"").trim().toLowerCase();fb.style.color=ok?"var(--ok)":"var(--err)";fb.textContent=ok?"✓ Great sentence order!":"Try rearranging the tiles."}
+function chkOrd(goal){const fb=$("ord-fb");if(!tokens.length){fb.style.color="var(--err)";fb.textContent="Tap tiles first.";return}const ok=tokens.join(" ").trim().toLowerCase()===goal.replace(/[.!?]+$/,"").trim().toLowerCase();fb.style.color=ok?"var(--ok)":"var(--err)";fb.textContent=ok?"✓ Great sentence order!":"Try rearranging the tiles."}
+function chkHab(ok,btn){const fb=$("hab-fb");btn.style.background=ok?"var(--ok-lt)":"var(--err-lt)";btn.style.color=ok?"var(--ok)":"var(--err)";fb.style.color=ok?"var(--ok)":"var(--err)";fb.textContent=ok?"✓ Helpful study strategy!":"Try a more helpful strategy."}
+function toggleSum(){const box=$("sum");if(!box)return;const show=box.style.display==="none";if(show){box.innerHTML=`<strong>${esc(active[0])} — ${esc(active[1])}</strong><br><strong>Words:</strong> ${esc(active[2].join(", "))}<br><strong>Sentence:</strong> ${esc(tokens.length?tokens.join(" "):active[6][0])}<br><strong>Notes:</strong> ${esc($("notes")?.value.trim()||"(none)")}`}box.style.display=show?"block":"none"}
 
 renderGrid();
 </script>
