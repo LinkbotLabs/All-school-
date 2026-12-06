@@ -812,5 +812,59 @@ submitWorksheet=function(){if(current&&current.level==='M3'){const d=worksheetDa
 const bpOldUpdateClassroom=updateClassroom;
 updateClassroom=function(){bpOldUpdateClassroom();const l=lessons.find(x=>x.id===document.getElementById('class-lesson')?.value);if(l&&l.level==='M3'&&document.getElementById('class-stage')?.value==='speaking'){const screen=document.getElementById('student-screen');screen.innerHTML=`<div class="eyebrow">M3 • SPEAKING MISSION</div><h2>${safeText(l.title)}</h2>${bpM3SpeakingMarkup(l)}<div class="small" style="color:#d6e5e7">Teacher controls the next stage. Keep the model visible while pairs practise.</div>`;screen.dataset.rawContent=l.speaking;const cue=document.getElementById('teacher-cue');if(cue)cue.innerHTML='<strong>Teacher cue</strong><span>Read A, class repeats B, swap roles, then pairs practise using the phrase bank. Support students with prompts before inviting volunteers.</span>';}}
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Vocabulary Tap-to-Reveal Scaffolding
+  // Clicking a .word card reveals its blurred definition; clicking Speak button won't toggle it
+  document.addEventListener("click", (e) => {
+    const wordCard = e.target.closest(".word");
+    if (wordCard && !e.target.closest("button")) {
+      wordCard.classList.toggle("revealed");
+    }
+  });
+
+  // 2. Add "Reveal All / Hide All" & "Spotlight" helper buttons dynamically
+  const enhanceStages = () => {
+    // Add "Reveal / Hide Meanings" button above any .vocab grid that doesn't have one
+    document.querySelectorAll(".vocab").forEach((grid) => {
+      if (grid.dataset.enhanced) return;
+      grid.dataset.enhanced = "true";
+      const bar = document.createElement("div");
+      bar.className = "toolrow";
+      bar.innerHTML = `
+        <button type="button" class="btn light" data-action="reveal-vocab">👁️ Reveal all meanings</button>
+        <button type="button" class="btn light" data-action="hide-vocab">🙈 Hide meanings (Quiz mode)</button>
+      `;
+      bar.addEventListener("click", (e) => {
+        const act = e.target.dataset.action;
+        if (act === "reveal-vocab") grid.querySelectorAll(".word").forEach(w => w.classList.add("revealed"));
+        if (act === "hide-vocab") grid.querySelectorAll(".word").forEach(w => w.classList.remove("revealed"));
+      });
+      grid.parentNode.insertBefore(bar, grid);
+    });
+
+    // Add "Focus Spotlight" button above .reading passages
+    document.querySelectorAll(".reading").forEach((passage) => {
+      if (passage.dataset.enhanced) return;
+      passage.dataset.enhanced = "true";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn light";
+      btn.style.marginBottom = "10px";
+      btn.textContent = "🔦 Spotlight mode: OFF";
+      btn.addEventListener("click", () => {
+        const on = passage.classList.toggle("spotlight-on");
+        btn.textContent = on ? "🔦 Spotlight mode: ON (Click sentence)" : "🔦 Spotlight mode: OFF";
+      });
+      passage.parentNode.insertBefore(btn, passage);
+    });
+  };
+
+  // Run once on load and whenever dynamic lesson content renders
+  enhanceStages();
+  const observer = new MutationObserver(enhanceStages);
+  observer.observe(document.body, { childList: true, subtree: true });
+});
+</script>
 
 </body></html>
