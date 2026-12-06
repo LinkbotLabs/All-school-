@@ -5,6 +5,150 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#132b3a">
 <title>BrightPath English | M3 & M4 Classroom</title>
+ /* 1. Tactile Button & Card Micro-interactions */
+.btn, .tab, .option, .lesson-card {
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+.btn:hover:not(:disabled), .lesson-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px #132b3a1c;
+}
+.btn:active:not(:disabled), .tab:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* 2. Scaffolded Stage Stepper (.tabs & .tab) */
+.tabs {
+  position: relative;
+  gap: 10px;
+  padding: 6px 2px 14px;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid transparent;
+}
+.tab.active {
+  background: var(--teal);
+  color: #fff;
+  box-shadow: 0 0 0 3px var(--teal2);
+  transform: scale(1.03);
+}
+.tab.completed {
+  background: #e3f4e9;
+  color: var(--green);
+  border-color: #bfe6cd;
+}
+.tab.completed::before {
+  content: "✓";
+  font-weight: 900;
+}
+.tab.locked {
+  opacity: 0.48;
+  cursor: not-allowed;
+  background: #ecefeb;
+}
+.tab.locked::after {
+  content: "🔒";
+  font-size: 11px;
+}
+
+/* 3. Interactive Vocabulary 3D Flip Cards (.word) */
+.vocab {
+  perspective: 1000px;
+}
+.word {
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.35s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transform-style: preserve-3d;
+}
+.word:hover {
+  border-color: var(--teal);
+  box-shadow: 0 6px 16px #16a89a18;
+}
+/* Hidden meaning until student/teacher clicks card */
+.word small {
+  display: block;
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  background: #eef4f2;
+  filter: blur(5px);
+  user-select: none;
+  transition: filter 0.25s ease, background 0.25s ease;
+}
+.word.revealed small {
+  filter: blur(0);
+  background: var(--teal2);
+  color: #08776d;
+}
+.word.revealed {
+  border-color: var(--teal);
+  background: #fff;
+}
+
+/* 4. Guided Reading Spotlight & Evidence Pulse */
+.reading.spotlight-on .passage-sentence {
+  opacity: 0.32;
+  transition: opacity 0.25s ease, background 0.2s ease;
+}
+.reading.spotlight-on .passage-sentence:hover,
+.reading.spotlight-on .passage-sentence.active-sentence,
+.reading.spotlight-on .passage-sentence.evidence-sentence {
+  opacity: 1;
+}
+@keyframes evidencePulse {
+  0% { box-shadow: 0 0 0 0 rgba(210, 138, 0, 0.55); }
+  70% { box-shadow: 0 0 0 8px rgba(210, 138, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(210, 138, 0, 0); }
+}
+.passage-sentence.evidence-sentence {
+  animation: evidencePulse 1.4s ease-out 2;
+}
+
+/* 5. Speaking & Writing Hint Drawer (.promptbox) */
+.hint-toggle {
+  margin-top: 10px;
+  background: #fff;
+  color: #a8483d;
+  border: 1px solid #f0b8b0;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 750;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.hint-drawer {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  margin-top: 0;
+  background: #fff;
+  border-radius: 9px;
+  padding: 0 12px;
+  border-left: 3px solid var(--yellow);
+  transition: max-height 0.28s ease, opacity 0.25s ease, padding 0.25s ease, margin 0.25s ease;
+}
+.hint-drawer.open {
+  max-height: 160px;
+  opacity: 1;
+  margin-top: 10px;
+  padding: 10px 12px;
+}
+
+/* 6. Smooth Stage Transition */
+.activity.active {
+  animation: stageFadeIn 0.28s ease-out;
+}
+@keyframes stageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 <style>
 :root{--navy:#132b3a;--navy2:#1e4050;--teal:#16a89a;--teal2:#dff5f0;--coral:#f07868;--coral2:#fff0ed;--yellow:#f4c95d;--paper:#f7f6f1;--white:#fff;--ink:#20323b;--muted:#667982;--line:#e4e9e6;--green:#21865c;--red:#c34c4c;--shadow:0 12px 35px #18374412}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,select,input,textarea{font:inherit}button{cursor:pointer;border:0}.top{background:var(--navy);color:#fff;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:10}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:12px;background:var(--yellow);color:var(--navy);display:grid;place-items:center;font-weight:900;font-size:20px}.brand small{display:block;color:#b9ced3;font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase}.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{padding:10px 14px;border-radius:11px;background:var(--teal);color:#fff;font-weight:750}.btn.secondary{background:#294a59;color:#fff}.btn.light{background:#edf4f1;color:var(--navy)}.btn.coral{background:var(--coral)}.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}.shell{max-width:1440px;margin:auto;padding:25px 22px 60px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:22px}.side{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;height:max-content;position:sticky;top:83px;box-shadow:var(--shadow)}.side h3{margin:4px 8px 12px;font-size:12px;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted)}.navbtn{display:flex;width:100%;text-align:left;align-items:center;gap:11px;background:transparent;padding:11px 12px;border-radius:11px;color:var(--ink);font-weight:700;margin:3px 0}.navbtn.active{background:var(--teal2);color:#08776d}.navbtn span:first-child{width:25px;text-align:center}.side .divider{height:1px;background:var(--line);margin:16px 4px}.side-note{font-size:12px;color:var(--muted);padding:7px 9px}.main{min-width:0}.hero{background:linear-gradient(120deg,var(--navy),#245365);color:#fff;padding:30px;border-radius:22px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"";position:absolute;width:240px;height:240px;border:35px solid #ffffff0d;border-radius:50%;right:-45px;top:-90px}.eyebrow{color:#9fe1d7;text-transform:uppercase;letter-spacing:1.7px;font-size:11px;font-weight:800}.hero h1{font-size:clamp(27px,4vw,42px);line-height:1.12;margin:9px 0}.hero p{max-width:680px;color:#d4e5e7;margin:10px 0 20px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.hero .btn.light{background:var(--yellow);color:var(--navy)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat,.panel,.lesson-card,.lesson-panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:15px 18px}.stat strong{font-size:25px;display:block;color:var(--navy)}.stat span{font-size:12px;color:var(--muted);font-weight:700}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:26px 0 13px}.section-head h2{margin:0;font-size:22px;color:var(--navy)}.section-head p{margin:2px 0 0;color:var(--muted);font-size:13px}.level-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.level{padding:21px;border-radius:17px;color:#fff;min-height:150px;position:relative;overflow:hidden}.level.m3{background:linear-gradient(130deg,#158f86,#21b7a5)}.level.m4{background:linear-gradient(130deg,#e36f62,#f39b75)}.level h3{font-size:24px;margin:3px 0}.level p{margin:0 0 14px;max-width:370px;color:#ffffffdf;font-size:14px}.level .btn{background:#ffffff;color:var(--navy)}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:17px 0}.field{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;color:var(--ink)}.search{min-width:220px;flex:1}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.lesson-card{padding:17px;display:flex;flex-direction:column;min-height:205px}.card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{font-size:10px;font-weight:850;letter-spacing:.8px;text-transform:uppercase;padding:5px 8px;border-radius:99px;background:var(--teal2);color:#08776d}.pill.m4{background:var(--coral2);color:#b64f43}.pill.done{background:#e3f4e9;color:var(--green)}.lesson-card h3{font-size:19px;line-height:1.25;margin:12px 0 5px;color:var(--navy)}.lesson-card p{font-size:13px;color:var(--muted);margin:0 0 13px}.meta{display:flex;gap:12px;color:var(--muted);font-size:11px;margin-top:auto;padding:8px 0}.lesson-card .btn{width:100%;margin-top:5px}.panel{padding:20px}.lesson-head{background:var(--navy);color:#fff;border-radius:19px;padding:23px;margin-bottom:15px}.lesson-head h1{margin:8px 0 5px;font-size:clamp(25px,3vw,34px)}.lesson-head p{color:#d4e5e7;margin:0}.lesson-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}.lesson-meta span{background:#ffffff16;padding:6px 10px;border-radius:8px;font-size:12px}.progressbar{height:7px;background:#e8efec;border-radius:99px;overflow:hidden;margin:14px 0}.progressbar div{height:100%;background:var(--teal);width:0;transition:width .2s}.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 11px;margin-bottom:6px}.tab{white-space:nowrap;padding:9px 13px;border-radius:10px;background:#e9eeeb;color:#52666d;font-weight:750;font-size:13px}.tab.active{background:var(--teal);color:#fff}.activity{display:none}.activity.active{display:block}.activity h2{margin:0 0 5px;color:var(--navy);font-size:23px}.lead{color:var(--muted);margin:0 0 16px}.vocab{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.word{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfcfa}.word strong{display:block;color:var(--navy)}.word small{color:var(--muted)}.word button{float:right;background:var(--teal2);color:#08776d;border-radius:8px;padding:5px 8px;font-size:12px;font-weight:800}.reading,.script{background:#f8faf8;border:1px solid var(--line);border-left:4px solid var(--teal);padding:17px 19px;border-radius:12px;font-size:16px;line-height:1.85}.reading p,.script p{margin:0 0 10px}.reading p:last-child,.script p:last-child{margin-bottom:0}.highlight{background:#fff0a8;border-radius:4px;padding:0 2px}.passage-sentence{display:inline;cursor:pointer;border-radius:5px;padding:1px 2px;transition:background .15s}.passage-sentence:hover{background:#e5f3ff}.passage-sentence.active-sentence{background:#d8f2ed;outline:2px solid #159889}.passage-sentence.evidence-sentence{background:#ffe39a;outline:2px solid #d28a00}.passage-word.active-word{background:#ffb8a8;border-radius:3px}.evidence-note{background:#fff5d6;border-left:4px solid #d28a00;padding:10px 13px;border-radius:8px;margin:10px 0;font-weight:700}.evidence-tools{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.evidence-tools button{font-size:12px}.worksheet-passage{margin:12px 0}.worksheet-passage h3{color:var(--navy);margin:8px 0}.passage-help{font-size:12px;color:var(--muted);margin:5px 0 10px}.toolrow{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.promptbox{background:var(--coral2);border-radius:13px;padding:15px;margin:12px 0}.promptbox strong{color:#a8483d}.tasklist{padding-left:21px}.tasklist li{margin:8px 0}.quizq{padding:15px;border:1px solid var(--line);border-radius:13px;margin:11px 0}.quizq h4{margin:0 0 10px}.option{display:block;width:100%;text-align:left;padding:9px 11px;border-radius:9px;background:#f3f6f4;margin:6px 0;color:var(--ink)}.option.correct{background:#e1f4e8;color:#176a47}.option.wrong{background:#ffebea;color:#a83f3f}.feedback{font-size:13px;font-weight:750;margin-top:7px}.answer{display:none;color:var(--green);font-size:13px;margin-top:7px}.answer.show{display:block}.textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:12px;padding:13px;resize:vertical}.teacherbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;background:#eef4f1;padding:12px;border-radius:13px;margin:12px 0}.teacherbar label{font-size:12px;font-weight:800;color:var(--muted)}.timer{font-weight:900;font-size:19px;color:var(--navy);min-width:65px}.classroom{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}.classroom h2{margin-top:0}.student-screen{background:var(--navy);color:#fff;border-radius:17px;padding:25px;min-height:260px}.student-screen h2{font-size:clamp(25px,4vw,42px);color:#fff}.student-screen p{color:#d3e4e6;font-size:19px}.student-screen .task{font-size:23px;color:#ffe39a;font-weight:800}.small{font-size:12px;color:var(--muted)}.empty{padding:35px;text-align:center;color:var(--muted)}.footer{text-align:center;color:#8b999c;font-size:11px;margin:28px 0}.hidden{display:none!important}
