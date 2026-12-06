@@ -152,6 +152,11 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 let active=TOPICS[0],evText="",lineA="",lineB="",tokens=[];
 
+function getWsSent(t){
+  const raw=Array.isArray(t?.[6])?t[6][0]:t?.[6];
+  return String(raw||"");
+}
+
 function go(v){$("sec-home").classList.toggle("hidden",v!=="home");$("sec-lesson").classList.toggle("hidden",v!=="lesson");if(v==="lesson")renderLesson()}
 function toggleThai(){$("root").classList.toggle("no-th")}
 function closeModal(){$("modal").classList.remove("open")}
@@ -164,7 +169,7 @@ function openVocab(w){
   const th=TH[w.toLowerCase()]||"คำศัพท์";
   $("m-word").textContent=w;
   $("m-th").textContent="🇹🇭 "+th;
-  $("m-en").textContent=`Target vocabulary for "${active[1]}" (${active[0]}).`;
+  $("m-en").textContent=`Target word in "${active[1]}" (${active[0]}).`;
   $("m-speak").onclick=()=>speak(w);
   $("m-add").onclick=()=>{const ta=$("notes");if(ta){ta.value=ta.value?ta.value+" "+w:w;ta.focus()}closeModal()};
   const choices=[th,"คำศัพท์ทั่วไป","ความหมายอื่น"].sort(()=>Math.random()-.5);
@@ -194,13 +199,14 @@ function paintStory(){
 
 function renderLesson(){
   try{
-    const [lvl,title,words=[],reading="",story="",qs=[],wsSent=""]=active||TOPICS[0];
+    const [lvl,title,words=[],reading="",story="",qs=[]]=active||TOPICS[0];
+    const wsSent=getWsSent(active);
     const [w0="word",w1="word",w2="word"]=words;
     const optsA=[`How do you use "${w0}" in ${title.toLowerCase()}?`,`Can we talk about ${w0} and ${w1}?`,`What is your tip for ${title.toLowerCase()}?`];
     const optsB=[`Using ${w0} helps because ${w1} makes it clear.`,`I keep ${w1} in mind so it stays ${w2}.`,`Let's check ${w0} first and then plan.`];
     if(!optsA.includes(lineA))lineA=optsA[0];
     if(!optsB.includes(lineB))lineB=optsB[0];
-    const hlRead=esc(reading).replace(new RegExp(`\\b(${words.join("|")})\\b`,"gi"),m=>`<span class="vhit" onclick="openVocab('${esc(w0)}')">${m}</span>`);
+    const hlRead=esc(reading).replace(new RegExp(`\\b(${words.join("|")})\\b`,"gi"),m=>`<span class="vhit" onclick="openVocab('${esc(m)}')">${m}</span>`);
     const scr=w=>w.length>2?w[0]+" • "+w.slice(1).split("").reverse().join(" • "):w;
     const tiles=[...wsSent.replace(/[.!?]+$/,"").split(/\s+/).filter(Boolean)].reverse();
 
@@ -249,7 +255,7 @@ function renderDZ(){const dz=$("dz");if(!dz)return;dz.innerHTML=tokens.length?to
 function clrTok(){tokens=[];document.querySelectorAll("[id^='t-']").forEach(el=>el.classList.remove("used"));renderDZ();$("ord-fb").textContent=""}
 function chkOrd(goal){const fb=$("ord-fb");if(!tokens.length){fb.style.color="var(--err)";fb.textContent="Tap tiles first.";return}const ok=tokens.join(" ").trim().toLowerCase()===goal.replace(/[.!?]+$/,"").trim().toLowerCase();fb.style.color=ok?"var(--ok)":"var(--err)";fb.textContent=ok?"✓ Great sentence order!":"Try rearranging the tiles."}
 function chkHab(ok,btn){const fb=$("hab-fb");btn.style.background=ok?"var(--ok-lt)":"var(--err-lt)";btn.style.color=ok?"var(--ok)":"var(--err)";fb.style.color=ok?"var(--ok)":"var(--err)";fb.textContent=ok?"✓ Helpful study strategy!":"Try a more helpful strategy."}
-function toggleSum(){const box=$("sum");if(!box)return;const show=box.style.display==="none";if(show){box.innerHTML=`<strong>${esc(active[0])} — ${esc(active[1])}</strong><br><strong>Words:</strong> ${esc(active[2].join(", "))}<br><strong>Sentence:</strong> ${esc(tokens.length?tokens.join(" "):active[6][0])}<br><strong>Notes:</strong> ${esc($("notes")?.value.trim()||"(none)")}`}box.style.display=show?"block":"none"}
+function toggleSum(){const box=$("sum");if(!box)return;const show=box.style.display==="none";if(show){box.innerHTML=`<strong>${esc(active[0])} — ${esc(active[1])}</strong><br><strong>Words:</strong> ${esc((active[2]||[]).join(", "))}<br><strong>Sentence:</strong> ${esc(tokens.length?tokens.join(" "):getWsSent(active))}<br><strong>Notes:</strong> ${esc($("notes")?.value.trim()||"(none)")}`}box.style.display=show?"block":"none"}
 
 renderGrid();
 </script>
