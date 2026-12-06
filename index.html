@@ -1074,5 +1074,201 @@ const LessonEngines = (() => {
 })();
 </script>
 
+<script>
+const BrightPathEngines = (() => {
+  let activeChip = null;
+  const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+
+  // Universal Tap-or-Drag Handler (works with mouse, touchscreens & interactive whiteboards)
+  document.addEventListener("click", (e) => {
+    const chip = e.target.closest(".dnd-chip");
+    if (chip) {
+      document.querySelectorAll(".dnd-chip").forEach(c => c.classList.remove("selected"));
+      activeChip = (activeChip === chip) ? null : chip;
+      if (activeChip) chip.classList.add("selected");
+      return;
+    }
+
+    const slot = e.target.closest(".cloze-slot");
+    if (slot && activeChip) {
+      const guess = activeChip.dataset.word.trim();
+      const answer = slot.dataset.answer.trim();
+      slot.textContent = guess;
+      slot.classList.remove("correct", "wrong", "filled");
+
+      if (guess.toLowerCase() === answer.toLowerCase()) {
+        slot.classList.add("correct");
+        activeChip.classList.add("used");
+      } else {
+        slot.classList.add("wrong");
+      }
+      activeChip.classList.remove("selected");
+      activeChip = null;
+    }
+  });
+
+  // 1. Vocabulary Tap-or-Drag Matcher
+  function buildVocabMatcher(l) {
+    const pairs = (l.vocab || []).map(([word, def]) => ({ word, def }));
+    if (!pairs.length) return "";
+    return `
+      <div class="engine-card" id="engine-vocab-dnd">
+        <div class="engine-head">
+          <h3>🧩 Interactive Vocabulary Match (Tap-or-Drag)</h3>
+          <button type="button" class="btn light" onclick="BrightPathEngines.resetCard('engine-vocab-dnd', 'Drop word')">↻ Reset</button>
+        </div>
+        <p class="passage-help">Tap a word chip from the bank, then tap the matching definition box.</p>
+        <div class="dnd-bank">
+          ${shuffle(pairs).map(p => `<div class="dnd-chip" data-word="${p.word}">${p.word}</div>`).join("")}
+        </div>
+        <div class="dnd-grid">
+          ${pairs.map(p => `
+            <div class="dnd-box">
+              <small>${p.def}</small>
+              <div class="cloze-slot" data-answer="${p.word}" style="width:100%;height:34px">Drop word</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>`;
+  }
+
+  // 2. Teacher-Led 3-Pass Listening Studio + Auto Cloze
+  function buildListeningCloze(l) {
+    if (!l.listen) return "";
+    const vocabSet = new Set((l.vocab || []).map(v => v[0].toLowerCase()));
+    const answers = [];
+    const lines = l.listen.split("\n").filter(Boolean);
+
+    const clozeHtml = lines.map(line => {
+      const idx = line.indexOf(":");
+      const speaker = idx > -1 ? `<strong>${line.slice(0, idx + 1)}</strong>` : "";
+      let body = idx > -1 ? line.slice(idx + 1) : line;
+      let lineHasGap = false;
+
+      body = body.replace(/\b([a-zA-Z]{4,})\b/g, (word) => {
+        if (!lineHasGap && answers.length < 6 && (vocabSet.has(word.toLowerCase()) || word.length >= 7)) {
+          lineHasGap = true;
+          answers.push(word);
+          return `<span class="cloze-slot" data-answer="${word}">_____</span>`;
+        }
+        return word;
+      });
+      return `<p>${speaker}${body}</p>`;
+    }).join("");
+
+    return `
+      <div class="engine-card" id="engine-listen-cloze">
+        <div class="engine-head">
+          <h3>🎧 Teacher-Led 3-Pass Listening Scaffold</h3>
+          <button type="button" class="btn light" onclick="BrightPathEngines.resetCard('engine-listen-cloze', '_____')">↻ Reset Gaps</button>
+        </div>
+        <div class="pass-pills">
+          <button type="button" class="pass-pill active" onclick="BrightPathEngines.switchPass(this, 1)">Pass 1: Listen Only (No Text)</button>
+          <button type="button" class="pass-pill" onclick="BrightPathEngines.switchPass(this, 2)">Pass 2: Live Gap-Fill Challenge</button>
+          <button type="button" class="pass-pill" onclick="BrightPathEngines.switchPass(this, 3)">Pass 3: Full Transcript & Echo</button>
+        </div>
+        <div class="listen-step" data-step="1">
+          <div class="promptbox" style="margin:6px 0">
+            <strong>Focus Question:</strong> Keep the script hidden. Click <b>▶ Play passage</b> above and ask students: <em>"Who is speaking, and why are they talking?"</em>
+          </div>
+        </div>
+        <div class="listen-step" data-step="2" style="display:none">
+          <p class="passage-help">Pause the audio after each line. Invite students to tap a missing word and fill the blank:</p>
+          <div class="dnd-bank">
+            ${shuffle(answers).map(w => `<div class="dnd-chip" data-word="${w}">${w}</div>`).join("")}
+          </div>
+          <div class="script">${clozeHtml}</div>
+        </div>
+        <div class="listen-step" data-step="3" style="display:none">
+          <p class="passage-help">Click <b>Show / hide transcript</b> above to inspect every sentence and practise choral repetition.</p>
+        </div>
+      </div>`;
+  }
+
+  // 3. Teacher-Led Reading Chunking & Spotlight Toolbar
+  function enhanceReading(readEl) {
+    if (!readEl || readEl.dataset.scaffolded) return;
+    readEl.dataset.scaffolded = "true";
+
+    const bar = document.createElement("div");
+    bar.className = "toolrow";
+    bar.innerHTML = `
+      <button type="button" class="btn light" data-act="chunk">🪜 Step-by-Step Reveal (Blur ahead)</button>
+      <button type="button" class="btn light" data-act="next">➕ Reveal Next Sentence</button>
+      <button type="button" class="btn light" data-act="spotlight">🔦 Spotlight Active Sentence</button>
+    `;
+
+    bar.addEventListener("click", (e) => {
+      const act = e.target.dataset.act;
+      const sentences = [...readEl.querySelectorAll(".passage-sentence")];
+      if (!sentences.length) return;
+
+      if (act === "chunk") {
+        sentences.forEach((s, i) => s.classList.toggle("chunk-blurred", i > 0));
+      } else if (act === "next") {
+        const next = readEl.querySelector(".chunk-blurred");
+        if (next) {
+          next.classList.remove("chunk-blurred");
+          next.classList.add("active-sentence");
+        }
+      } else if (act === "spotlight") {
+        const on = readEl.classList.toggle("spotlight");
+        e.target.textContent = on ? "🔦 Spotlight: ON" : "🔦 Spotlight Active Sentence";
+      }
+    });
+
+    readEl.parentNode.insertBefore(bar, readEl);
+  }
+
+  return {
+    inject(l) {
+      if (!l) return;
+      const vocabEl = document.getElementById("activity-vocabulary");
+      const listenEl = document.getElementById("activity-listening");
+      const readEl = document.getElementById("reading-text");
+
+      if (vocabEl && !document.getElementById("engine-vocab-dnd")) {
+        vocabEl.insertAdjacentHTML("beforeend", buildVocabMatcher(l));
+      }
+      if (listenEl && !document.getElementById("engine-listen-cloze")) {
+        const taskList = listenEl.querySelector(".tasklist");
+        if (taskList) taskList.insertAdjacentHTML("beforebegin", buildListeningCloze(l));
+      }
+      if (readEl) enhanceReading(readEl);
+    },
+    switchPass(btn, step) {
+      const card = btn.closest(".engine-card");
+      card.querySelectorAll(".pass-pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      card.querySelectorAll(".listen-step").forEach(s => {
+        s.style.display = s.dataset.step == step ? "block" : "none";
+      });
+      // Automatically open or hide your built-in #listen-script on Pass 3
+      const script = document.getElementById("listen-script");
+      if (script) script.style.display = (step === 3) ? "block" : "none";
+    },
+    resetCard(id, placeholder) {
+      const card = document.getElementById(id);
+      if (!card) return;
+      card.querySelectorAll(".dnd-chip").forEach(c => c.classList.remove("used", "selected"));
+      card.querySelectorAll(".cloze-slot").forEach(s => {
+        s.textContent = placeholder;
+        s.classList.remove("correct", "wrong");
+      });
+    }
+  };
+})();
+
+// Hook cleanly into your existing renderLesson() function without modifying it
+if (typeof renderLesson === "function") {
+  const _origRenderLesson = renderLesson;
+  renderLesson = function(...args) {
+    const res = _origRenderLesson.apply(this, args);
+    if (typeof current !== "undefined") BrightPathEngines.inject(current);
+    return res;
+  };
+}
+</script>
+
 
 </body></html>
