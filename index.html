@@ -866,5 +866,186 @@ document.addEventListener("DOMContentLoaded", () => {
   observer.observe(document.body, { childList: true, subtree: true });
 });
 </script>
+<script>
+const LessonEngines = (() => {
+  // Helper: shuffle an array
+  const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
+
+  // 1. AUTO-GENERATE VOCABULARY TAP-OR-DRAG MATCHER from lesson.vocab
+  function buildVocabDragDrop(lesson) {
+    const pairs = lesson.vocab.map(([word, def]) => ({ word, def }));
+    const shuffledWords = shuffle(pairs);
+
+    return `
+      <div class="panel" style="margin-top:16px">
+        <div class="section-head" style="margin-top:0">
+          <div>
+            <h2>🧩 Tap-or-Drag Vocabulary Match</h2>
+            <p>Tap a word chip at the top, then tap its matching definition box below.</p>
+          </div>
+          <button type="button" class="btn light" onclick="LessonEngines.resetZone(this)">↻ Reset</button>
+        </div>
+        <div class="dnd-bank">
+          ${shuffledWords.map(p => `<div class="dnd-chip" data-word="${p.word}">${p.word}</div>`).join("")}
+        </div>
+        <div class="dnd-buckets">
+          ${pairs.map(p => `
+            <div class="dnd-zone cloze-slot-card" data-answer="${p.word}">
+              <div style="font-size:13px;color:var(--muted);margin-bottom:8px">${p.def}</div>
+              <div class="cloze-slot" data-answer="${p.word}" style="width:100%;height:34px">Drop word here</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  // 2. AUTO-GENERATE 3-PASS TEACHER-LED LISTENING STUDIO from lesson.listen
+  function buildListeningStudio(lesson) {
+    const lines = lesson.listen.split("\\n").filter(Boolean);
+    const vocabWords = lesson.vocab.map(v => v[0].toLowerCase());
+    const extractedAnswers = [];
+
+    // Automatically turn any vocab word (or key 6+ letter word) in the dialogue into a gap
+    const clozeLines = lines.map(line => {
+      const [speaker, ...rest] = line.split(":");
+      let text = rest.join(":");
+      let replacedInLine = false;
+
+      text = text.replace(/\b([a-zA-Z]{4,})\b/g, (match) => {
+        const lower = match.toLowerCase();
+        if (!replacedInLine && (vocabWords.includes(lower) || match.length >= 7) && extractedAnswers.length < 6) {
+          replacedInLine = true;
+          extractedAnswers.push(match);
+          return `<span class="cloze-slot" data-answer="${match}">_____</span>`;
+        }
+        return match;
+      });
+      return `<p><strong>${speaker}:</strong> ${text}</p>`;
+    });
+
+    return `
+      <div class="panel" style="margin-top:16px">
+        <div class="toolrow">
+          <button type="button" class="btn" onclick="LessonEngines.setListenPass(this, 1)">Pass 1: Audio Only (Hide Script)</button>
+          <button type="button" class="btn secondary" onclick="LessonEngines.setListenPass(this, 2)">Pass 2: Gap-Fill Challenge</button>
+          <button type="button" class="btn light" onclick="LessonEngines.setListenPass(this, 3)">Pass 3: Full Script & Echo</button>
+        </div>
+
+        <!-- Pass 1 -->
+        <div class="listen-pass" data-pass="1">
+          <div class="promptbox">
+            <strong>🎧 Teacher-Led Pass 1 — Listen for Gist:</strong><br>
+            Keep the transcript hidden. Play the audio once and ask the class: <em>"Who is speaking, and what is their main goal?"</em>
+          </div>
+        </div>
+
+        <!-- Pass 2 -->
+        <div class="listen-pass" data-pass="2" style="display:none">
+          <p class="passage-help">Tap a missing word from the bank, then tap the matching blank in the conversation:</p>
+          <div class="dnd-bank">
+            ${shuffle(extractedAnswers).map(w => `<div class="dnd-chip" data-word="${w}">${w}</div>`).join("")}
+          </div>
+          <div class="script">${clozeLines.join("")}</div>
+        </div>
+
+        <!-- Pass 3 -->
+        <div class="listen-pass" data-pass="3" style="display:none">
+          <p class="passage-help">Click any sentence below to read it aloud slowly for class echo practice:</p>
+          <div class="script">
+            ${lines.map(l => `<p><span class="passage-sentence" onclick="LessonEngines.speakLine(this)">${l}</span></p>`).join("")}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // 3. AUTO-GENERATE GUIDED READING STUDIO from lesson.read
+  function buildGuidedReading(lesson) {
+    // Split passage into individual clickable sentences
+    const sentences = lesson.read.match(/[^.!?]+[.!?]+/g) || [lesson.read];
+
+    return `
+      <div class="panel" style="margin-top:16px">
+        <div class="toolrow">
+          <button type="button" class="btn light" onclick="LessonEngines.revealNextSentence(this)">➕ Reveal Next Sentence (Chunking)</button>
+          <button type="button" class="btn light" onclick="LessonEngines.revealAllSentences(this)">👁️ Show Full Passage</button>
+          <button type="button" class="btn coral" onclick="LessonEngines.highlightClues(this, '${lesson.id}')">✦ Teacher Answer Reveal</button>
+        </div>
+        <p class="passage-help">Click any sentence to spotlight it during class discussion, or reveal one sentence at a time.</p>
+        <div class="reading" data-step="1">
+          ${sentences.map((s, idx) => `
+            <span class="passage-sentence ${idx === 0 ? '' : 'chunk-hidden'}"
+                  style="${idx === 0 ? '' : 'display:none'}"
+                  onclick="this.classList.toggle('active-sentence')">${s.trim()} </span>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  // Interactive Controls
+  return {
+    mount(lesson, containers) {
+      if (containers.vocab) containers.vocab.insertAdjacentHTML("beforeend", buildVocabDragDrop(lesson));
+      if (containers.listen) containers.listen.insertAdjacentHTML("beforeend", buildListeningStudio(lesson));
+      if (containers.read) containers.read.insertAdjacentHTML("beforeend", buildGuidedReading(lesson));
+    },
+    setListenPass(btn, passNum) {
+      const wrap = btn.closest(".panel");
+      wrap.querySelectorAll(".listen-pass").forEach(el => {
+        el.style.display = el.dataset.pass == passNum ? "block" : "none";
+      });
+    },
+    speakLine(el) {
+      document.querySelectorAll(".passage-sentence").forEach(s => s.classList.remove("active-sentence"));
+      el.classList.add("active-sentence");
+      if ("speechSynthesis" in window) {
+        speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(el.textContent);
+        u.rate = 0.85;
+        speechSynthesis.speak(u);
+      }
+    },
+    revealNextSentence(btn) {
+      const hidden = btn.closest(".panel").querySelector(".chunk-hidden");
+      if (hidden) {
+        hidden.style.display = "inline";
+        hidden.classList.remove("chunk-hidden");
+        hidden.classList.add("active-sentence");
+      }
+    },
+    revealAllSentences(btn) {
+      btn.closest(".panel").querySelectorAll(".chunk-hidden").forEach(el => {
+        el.style.display = "inline";
+        el.classList.remove("chunk-hidden");
+      });
+    },
+    highlightClues(btn, lessonId) {
+      const lesson = lessons.find(l => l.id === lessonId);
+      if (!lesson) return;
+      const panel = btn.closest(".panel");
+      this.revealAllSentences(btn);
+      // Match keywords from question explanations to highlight supporting sentences
+      const keywords = lesson.questions.map(q => q[3].toLowerCase().split(/\W+/).filter(w => w.length > 4)).flat();
+      panel.querySelectorAll(".passage-sentence").forEach(span => {
+        const txt = span.textContent.toLowerCase();
+        if (keywords.some(k => txt.includes(k))) {
+          span.classList.add("evidence-sentence");
+        }
+      });
+    },
+    resetZone(btn) {
+      const panel = btn.closest(".panel");
+      panel.querySelectorAll(".dnd-chip").forEach(c => c.classList.remove("used", "selected"));
+      panel.querySelectorAll(".cloze-slot").forEach(s => {
+        s.textContent = "Drop word here";
+        s.classList.remove("correct", "wrong");
+      });
+    }
+  };
+})();
+</script>
+
 
 </body></html>
