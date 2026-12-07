@@ -4341,5 +4341,60 @@ body.student-follow #stage6GamesApp .s6g-top-actions #s6gDashboard{display:none}
  });
 })();
 </script>
+<script>
+(() => {
+  if (!new URLSearchParams(location.search).has('student')) return;
+
+  const style = document.createElement('style');
+  style.textContent = `
+    .student-locked { display: none !important; }
+    body.student-mode { pointer-events: auto; }
+  `;
+  document.head.appendChild(style);
+  document.body.classList.add('student-mode');
+
+  const hideTeacherUI = () => {
+    // 1. Hide elements containing teacher-only headings or controls
+    const forbiddenTexts = [
+      'Teacher Studio',
+      'Choose your learning space',
+      'Classroom sync:',
+      'Teacher Lesson Plan',
+      'Teacher Answer Key',
+      'Show student QR',
+      'Enable student answers'
+    ];
+
+    document.querySelectorAll('section, div, nav, header, footer, aside').forEach(el => {
+      // Skip the main body or huge outer wrappers
+      if (el === document.body || el.id === 'app' || el.querySelectorAll('section').length > 2) return;
+      
+      const text = el.textContent || '';
+      if (forbiddenTexts.some(phrase => text.includes(phrase))) {
+        el.classList.add('student-locked');
+      }
+    });
+
+    // 2. Disable navigation tabs/buttons so students cannot switch lessons manually
+    document.querySelectorAll('button, a').forEach(btn => {
+      const label = (btn.textContent || '').trim();
+      if (
+        label.startsWith('M4/') || 
+        label.startsWith('M3/') || 
+        label === '5/4' || 
+        label.includes('Teacher') ||
+        label.includes('Main dashboard') ||
+        label.includes('Print lesson')
+      ) {
+        btn.classList.add('student-locked');
+      }
+    });
+  };
+
+  // Run immediately and whenever the page updates
+  hideTeacherUI();
+  setInterval(hideTeacherUI, 1000);
+})();
+</script>
 
 </body></html>
